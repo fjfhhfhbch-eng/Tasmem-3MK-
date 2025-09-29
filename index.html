@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصمم المواقع التفاعلي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8a2be2;
+            --secondary-color: #4b0082;
+            --dark-color: #121212;
+            --light-color: #f8f8f8;
+            --border-radius: 15px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 20px 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000000" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,138.7C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--light-color);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .developer-btn {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .developer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .design-panel, .preview-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title i {
+            font-size: 1.3rem;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .color-picker, .file-input, .text-input, .url-input, .range-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--light-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .color-picker:focus, .file-input:focus, .text-input:focus, .url-input:focus, .range-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.3);
+        }
+
+        .range-input {
+            -webkit-appearance: none;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .range-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .social-link {
+            flex: 1;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: var(--border-radius);
+            color: var(--light-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* لوحة المعاينة */
+        .preview-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            min-height: 400px;
+            transition: var(--transition);
+        }
+
+        .preview-content {
+            padding: 20px;
+            color: #333;
+            height: 100%;
+        }
+
+        .preview-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .preview-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .preview-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .preview-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .preview-body {
+            padding: 20px;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+        }
+
+        .preview-text {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .preview-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .preview-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .preview-social a:hover {
+            transform: translateY(-3px);
+            background-color: var(--secondary-color);
+        }
+
+        /* الفوتر */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 25px 0;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .footer-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--light-color);
+        }
+
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(138, 43, 226, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="elazb.png" alt="شعار الموقع" class="logo-img">
+                    <div class="logo-text">مصمم المواقع التفاعلي</div>
+                </div>
+                <a href="https://t.me/D3M_7ESABAT" target="_blank" class="developer-btn">
+                    <i class="fab fa-telegram"></i>
+                    قناة المطور
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="main-content">
+            <!-- لوحة التحكم -->
+            <div class="design-panel fade-in">
+                <h2 class="panel-title"><i class="fas fa-sliders-h"></i> لوحة التحكم</h2>
+                
+                <div class="control-group">
+                    <label class="control-label">لون الخلفية</label>
+                    <input type="color" class="color-picker" id="bgColor" value="#121212">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">لون النص</label>
+                    <input type="color" class="color-picker" id="textColor" value="#f8f8f8">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">لون العناصر الأساسية</label>
+                    <input type="color" class="color-picker" id="primaryColor" value="#8a2be2">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">عرض المحتوى</label>
+                    <input type="range" class="range-input" id="contentWidth" min="70" max="100" value="90">
+                    <span id="widthValue">90%</span>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">إضافة صورة</label>
+                    <input type="file" class="file-input" id="imageUpload" accept="image/*">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">عنوان الموقع</label>
+                    <input type="text" class="text-input" id="siteTitle" value="موقعي الرائع">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">وصف الموقع</label>
+                    <textarea class="text-input" id="siteDescription" rows="3">هذا موقع رائع تم تصميمه باستخدام مصمم المواقع التفاعلي. يمكنك تخصيصه كما تريد!</textarea>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">روابط التواصل الاجتماعي</label>
+                    <div class="social-links">
+                        <input type="url" class="url-input" id="facebookUrl" placeholder="رابط الفيسبوك">
+                        <input type="url" class="url-input" id="twitterUrl" placeholder="رابط تويتر">
+                        <input type="url" class="url-input" id="instagramUrl" placeholder="رابط انستجرام">
+                        <input type="url" class="url-input" id="youtubeUrl" placeholder="رابط يوتيوب">
+                    </div>
+                </div>
+                
+                <button class="btn btn-block" id="applyChanges">
+                    <i class="fas fa-check"></i> تطبيق التغييرات
+                </button>
+                
+                <button class="btn btn-block" id="resetDesign">
+                    <i class="fas fa-redo"></i> إعادة التعيين
+                </button>
+            </div>
+
+            <!-- لوحة المعاينة -->
+            <div class="preview-panel fade-in">
+                <h2 class="panel-title"><i class="fas fa-eye"></i> معاينة التصميم</h2>
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-content">
+                        <div class="preview-header">
+                            <div class="preview-title" id="previewTitle">موقعي الرائع</div>
+                            <div class="preview-nav">
+                                <a href="#">الرئيسية</a>
+                                <a href="#">من نحن</a>
+                                <a href="#">الخدمات</a>
+                                <a href="#">اتصل بنا</a>
+                            </div>
+                        </div>
+                        <div class="preview-body">
+                            <img src="" alt="صورة الموقع" class="preview-image" id="previewImage">
+                            <div class="preview-text" id="previewDescription">
+                                هذا موقع رائع تم تصميمه باستخدام مصمم المواقع التفاعلي. يمكنك تخصيصه كما تريد!
+                            </div>
+                            <div class="preview-social" id="previewSocial">
+                                <!-- سيتم إضافة روابط التواصل هنا -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="elazb.png" alt="شعار الموقع" class="footer-logo-img">
+                    <span>مصمم المواقع التفاعلي</span>
+                </div>
+                <div class="copyright">
+                    جميع الحقوق محفوظة &copy; <span id="currentYear"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // عرض السنة الحالية في الفوتر
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // عناصر DOM
+        const bgColor = document.getElementById('bgColor');
+        const textColor = document.getElementById('textColor');
+        const primaryColor = document.getElementById('primaryColor');
+        const contentWidth = document.getElementById('contentWidth');
+        const widthValue = document.getElementById('widthValue');
+        const imageUpload = document.getElementById('imageUpload');
+        const siteTitle = document.getElementById('siteTitle');
+        const siteDescription = document.getElementById('siteDescription');
+        const facebookUrl = document.getElementById('facebookUrl');
+        const twitterUrl = document.getElementById('twitterUrl');
+        const instagramUrl = document.getElementById('instagramUrl');
+        const youtubeUrl = document.getElementById('youtubeUrl');
+        const applyChanges = document.getElementById('applyChanges');
+        const resetDesign = document.getElementById('resetDesign');
+        
+        const previewContainer = document.getElementById('previewContainer');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewImage = document.getElementById('previewImage');
+        const previewDescription = document.getElementById('previewDescription');
+        const previewSocial = document.getElementById('previewSocial');
+
+        // تحديث عرض المحتوى
+        contentWidth.addEventListener('input', function() {
+            widthValue.textContent = `${this.value}%`;
+        });
+
+        // تطبيق التغييرات
+        applyChanges.addEventListener('click', function() {
+            // تطبيق الألوان
+            document.documentElement.style.setProperty('--primary-color', primaryColor.value);
+            document.documentElement.style.setProperty('--secondary-color', darkenColor(primaryColor.value, 20));
+            document.documentElement.style.setProperty('--dark-color', bgColor.value);
+            document.documentElement.style.setProperty('--light-color', textColor.value);
+            
+            // تطبيق عرض المحتوى
+            document.querySelector('.container').style.width = `${contentWidth.value}%`;
+            
+            // تطبيق العنوان والوصف
+            previewTitle.textContent = siteTitle.value;
+            previewDescription.textContent = siteDescription.value;
+            
+            // تطبيق روابط التواصل
+            updateSocialLinks();
+            
+            // إضافة تأثير
+            this.classList.add('pulse');
+            setTimeout(() => {
+                this.classList.remove('pulse');
+            }, 2000);
+        });
+
+        // إعادة التعيين
+        resetDesign.addEventListener('click', function() {
+            // إعادة تعيين الألوان
+            bgColor.value = '#121212';
+            textColor.value = '#f8f8f8';
+            primaryColor.value = '#8a2be2';
+            
+            // إعادة تعيين العرض
+            contentWidth.value = '90';
+            widthValue.textContent = '90%';
+            
+            // إعادة تعيين النص
+            siteTitle.value = 'موقعي الرائع';
+            siteDescription.value = 'هذا موقع رائع تم تصميمه باستخدام مصمم المواقع التفاعلي. يمكنك تخصيصه كما تريد!';
+            
+            // إعادة تعيين الروابط
+            facebookUrl.value = '';
+            twitterUrl.value = '';
+            instagramUrl.value = '';
+            youtubeUrl.value = '';
+            
+            // تطبيق التغييرات
+            applyChanges.click();
+            
+            // إضافة تأثير
+            this.classList.add('pulse');
+            setTimeout(() => {
+                this.classList.remove('pulse');
+            }, 2000);
+        });
+
+        // رفع الصورة
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    previewImage.src = event.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // تحديث روابط التواصل
+        function updateSocialLinks() {
+            previewSocial.innerHTML = '';
+            
+            const socialLinks = [
+                { url: facebookUrl.value, icon: 'fab fa-facebook-f', color: '#1877f2' },
+                { url: twitterUrl.value, icon: 'fab fa-twitter', color: '#1da1f2' },
+                { url: instagramUrl.value, icon: 'fab fa-instagram', color: '#e4405f' },
+                { url: youtubeUrl.value, icon: 'fab fa-youtube', color: '#ff0000' }
+            ];
+            
+            socialLinks.forEach(link => {
+                if (link.url) {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.innerHTML = `<i class="${link.icon}"></i>`;
+                    a.style.backgroundColor = link.color;
+                    previewSocial.appendChild(a);
+                }
+            });
+        }
+
+        // وظيفة لتغميق اللون
+        function darkenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        // تطبيق الإعدادات الافتراضية عند التحميل
+        window.addEventListener('DOMContentLoaded', function() {
+            applyChanges.click();
+        });
+    </script>
+</body>
+</html>
